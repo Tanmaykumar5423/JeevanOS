@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JeevanOS — Complete Six-Agent Autonomous AI Blueprint</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Mermaid.js for Visual DAG rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="theme-default">
+
+  <!-- Top Navigation & Accessibility Bar -->
+  <header class="navbar">
+    <div class="nav-brand">
+      <div class="brand-logo">
+        <i data-lucide="cpu" class="brand-icon"></i>
+      </div>
+      <div>
+        <div class="brand-title">JeevanOS</div>
+        <div class="brand-subtitle">Build for Billions — Personal Multi-Agent System</div>
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <!-- Language Picker -->
+      <div class="lang-selector">
+        <i data-lucide="languages" class="control-icon"></i>
+        <select id="langSelect" onchange="switchLanguage()">
+          <option value="en">English</option>
+          <option value="kn" selected>ಕನ್ನಡ (Kannada)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+        </select>
+      </div>
+
+      <!-- Low Bandwidth Toggle -->
+      <label class="toggle-btn" title="Compress data for low connectivity (2G/SMS)">
+        <input type="checkbox" id="lowBandwidthToggle" onchange="toggleLowBandwidth()">
+        <span class="toggle-slider"></span>
+        <span class="toggle-label"><i data-lucide="zap" class="small-icon"></i> Low-Bandwidth Mode</span>
+      </label>
+
+      <!-- System Health Badge -->
+      <div class="status-pill online">
+        <span class="pulse-dot"></span>
+        <span>6 Agents Active</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Scenario Quick Launcher -->
+  <div class="scenarios-bar">
+    <span class="scenarios-title"><i data-lucide="play-circle" class="small-icon"></i> Demo Scenarios:</span>
+    <button class="scenario-chip active" onclick="loadScenario('flagship')">
+      🌟 Flagship: Student Family Crisis (4+ Agents)
+    </button>
+    <button class="scenario-chip" onclick="loadScenario('civic_road')">
+      🏛️ Civic: Pothole & Road Repair
+    </button>
+    <button class="scenario-chip" onclick="loadScenario('predatory_loan')">
+      💰 Scam: Predatory App Loan (>2000% APR)
+    </button>
+    <button class="scenario-chip" onclick="loadScenario('emergency_triage')">
+      🏥 Health: Emergency ER Triage
+    </button>
+  </div>
+
+  <!-- Main Container -->
+  <main class="container">
+    <!-- User Input Card -->
+    <section class="card input-card">
+      <div class="input-header">
+        <label for="userPrompt" class="input-label">
+          <i data-lucide="message-square" class="small-icon"></i> Ask JeevanOS (Voice or Text in English, Kannada, or Hindi):
+        </label>
+        <span class="hint-tag">DAG-driven &bull; Evidence-verified &bull; Outcome-oriented</span>
+      </div>
+      <div class="input-wrapper">
+        <textarea id="userPrompt" rows="3" placeholder="Explain your situation in any language..."></textarea>
+        <div class="input-actions">
+          <button id="voiceBtn" class="btn btn-secondary" onclick="simulateVoiceInput()" title="Voice Dictation">
+            <i data-lucide="mic"></i> <span id="voiceBtnLabel">Voice</span>
+          </button>
+          <button id="submitBtn" class="btn btn-primary" onclick="runPipeline()">
+            <i data-lucide="sparkles"></i> <span>Execute Multi-Agent Plan</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading State -->
+    <div id="loadingIndicator" class="loading-panel hidden">
+      <div class="spinner"></div>
+      <div class="loading-text">
+        <div class="loading-title">Orchestrating Autonomous Domain Agents...</div>
+        <div class="loading-sub" id="loadingStage">Topological DAG Planning &bull; Parallel Level 1 Execution &bull; Evidence Verification</div>
+      </div>
+    </div>
+
+    <!-- Output Dashboard (Grid) -->
+    <div id="resultsDashboard" class="results-grid">
+
+      <!-- Left Column: Visual Agent Trace & Execution DAG -->
+      <div class="col-left">
+        <!-- Visual Agent Trace (Section 20) -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="git-branch" class="icon-title"></i> Visual Multi-Agent Trace (Section 20)
+            </div>
+            <span class="badge badge-info" id="tierCountBadge">4 Execution Tiers</span>
+          </div>
+          <div class="card-body">
+            <!-- Mermaid Execution Diagram -->
+            <div id="mermaidContainer" class="mermaid-box">
+              <div class="mermaid" id="mermaidGraph">
+graph TD
+    User["User Request"] --> Orchestrator["🧠 Jeevan Orchestrator"]
+    Orchestrator --> Education["🎓 Education Agent"]
+    Orchestrator --> Healthcare["🏥 Healthcare Agent"]
+    Orchestrator --> Finance["💰 Finance Agent"]
+    Education --> Government["🏛️ Government Agent"]
+    Healthcare --> Government
+    Finance --> Government
+    Government --> LifeAdmin["📋 Life Admin Agent"]
+    LifeAdmin --> Accessibility["♿ Accessibility Agent"]
+    Accessibility --> Outcome["✅ Verified Action Plan"]
+              </div>
+            </div>
+
+            <!-- Agent Execution Timeline Steps -->
+            <div id="agentTraceTimeline" class="trace-timeline">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Why Did You Do This? Trace (Section 19) -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="help-circle" class="icon-title"></i> Why Did JeevanOS Do This? (Section 19)
+            </div>
+            <span class="badge badge-accent">Reasoning Trace</span>
+          </div>
+          <div class="card-body">
+            <ul id="whyTraceList" class="why-list">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Scorecard, Phased Tasks & Accessibility -->
+      <div class="col-right">
+
+        <!-- Agent Scorecard (Section 18) -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="gauge" class="icon-title"></i> Agent Scorecard (Section 18)
+            </div>
+            <span class="badge badge-success" id="overallConfidenceBadge">Confidence: 95%</span>
+          </div>
+          <div class="card-body">
+            <div class="scorecard-grid">
+              <div class="score-card">
+                <div class="score-label">Relevance</div>
+                <div class="score-value" id="scoreRelevance">96.8%</div>
+                <div class="score-progress"><div id="barRelevance" class="score-bar" style="width: 96.8%;"></div></div>
+              </div>
+              <div class="score-card">
+                <div class="score-label">Evidence Grounding</div>
+                <div class="score-value" id="scoreEvidence">92.8%</div>
+                <div class="score-progress"><div id="barEvidence" class="score-bar" style="width: 92.8%;"></div></div>
+              </div>
+              <div class="score-card">
+                <div class="score-label">System Confidence</div>
+                <div class="score-value" id="scoreConfidence">95.5%</div>
+                <div class="score-progress"><div id="barConfidence" class="score-bar" style="width: 95.5%;"></div></div>
+              </div>
+              <div class="score-card">
+                <div class="score-label">Completeness</div>
+                <div class="score-value" id="scoreCompleteness">93.2%</div>
+                <div class="score-progress"><div id="barCompleteness" class="score-bar" style="width: 93.2%;"></div></div>
+              </div>
+            </div>
+            <div class="scorecard-tags">
+              <span class="tag" id="urgencyTag"><i data-lucide="clock" class="micro-icon"></i> Urgency: MEDIUM</span>
+              <span class="tag" id="riskTag"><i data-lucide="shield-check" class="micro-icon"></i> Risk: LOW</span>
+              <span class="tag"><i data-lucide="file-check" class="micro-icon"></i> Sources: Gazettes & NHA</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Life Admin Phased Task Board (Section Member 6) -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="check-square" class="icon-title"></i> Life Admin Action Board (Section Member 6)
+            </div>
+            <span class="badge badge-warning" id="taskPhaseCount">6 Tasks Planned</span>
+          </div>
+          <div class="card-body">
+            <div class="task-tabs">
+              <button class="task-tab active" onclick="filterTasks('ALL')">All Phases</button>
+              <button class="task-tab" onclick="filterTasks('TODAY')">Today (Immediate)</button>
+              <button class="task-tab" onclick="filterTasks('THIS_WEEK')">This Week</button>
+              <button class="task-tab" onclick="filterTasks('THIS_MONTH')">This Month</button>
+            </div>
+            <div id="taskList" class="task-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Accessibility & Universal Adaptation (Section Member 5) -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="accessibility" class="icon-title"></i> Universal Accessibility & Audio (Section Member 5)
+            </div>
+            <span class="badge badge-purple" id="languageBadge">Language: KN</span>
+          </div>
+          <div class="card-body">
+            <!-- Audio Playback Simulator -->
+            <div class="audio-player-box">
+              <button class="btn btn-audio" id="audioPlayBtn" onclick="toggleAudioPlayback()">
+                <i data-lucide="volume-2"></i> <span>Play Vernacular Audio Guide</span>
+              </button>
+              <span class="audio-meta" id="audioVoiceName">en-IN-Wavenet-D &bull; 0.94 Confidence</span>
+            </div>
+
+            <!-- Vernacular High-Readability Translation -->
+            <div id="vernacularBox" class="vernacular-container">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Low-Bandwidth SMS Box -->
+            <div class="sms-box">
+              <div class="sms-header">
+                <i data-lucide="smartphone" class="micro-icon"></i> Low-Bandwidth SMS / 2G Payload (&lt;160 characters):
+              </div>
+              <div id="smsPayloadText" class="sms-text">
+                JeevanOS Alert: 1. Hospital: Free treatment up to 5L under Ayushman at Victoria Hosp. 2. College: Full fee refund via SSP. 3. Task: Get Income Cert today.
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Human Consent Approval Modal -->
+  <div id="consentModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <i data-lucide="shield-alert" class="modal-icon"></i>
+        <div class="modal-title">Human Consent Gate Required</div>
+      </div>
+      <div class="modal-body" id="consentModalBody">
+        Action requires your explicit review before any government portal submission.
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeConsentModal(false)">Deny / Cancel</button>
+        <button class="btn btn-primary" onclick="closeConsentModal(true)">Approve & Authorize</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
